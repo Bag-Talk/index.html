@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRPO Registration Exam — Study Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F7F5F0; --surface: #FFFFFF; --surface2: #F1EDE6; --border: #E2DCCC;
+    --text: #1A1714; --text-muted: #7A7268; --text-hint: #B0A898;
+    --accent: #2B4C7E; --accent-light: #E8EFF9; --gap: 16px; --radius: 10px; --radius-lg: 16px;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem; font-size: 15px; line-height: 1.6; }
+  .container { max-width: 780px; margin: 0 auto; }
+  header { margin-bottom: 2.5rem; }
+  .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 8px; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 5vw, 40px); color: var(--text); line-height: 1.15; margin-bottom: 10px; }
+  .header-sub { font-size: 14px; color: var(--text-muted); }
+  .header-divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 12px; margin-top: 2rem; }
+  .domain-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  @media (max-width: 560px) { .domain-grid { grid-template-columns: repeat(3, 1fr); } }
+  .domain { border-radius: var(--radius); padding: 14px 8px; text-align: center; cursor: pointer; border: 1px solid transparent; transition: all 0.18s; }
+  .domain:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .domain .num { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 4px; }
+  .domain .lbl { font-size: 11px; line-height: 1.35; font-weight: 400; }
+  .d1 { background: #EAE8FD; color: #3A2F9E; } .d1 .lbl { color: #5A4FBB; }
+  .d2 { background: #DFF5ED; color: #0A5040; } .d2 .lbl { color: #117060; }
+  .d3 { background: #FEF0D8; color: #6B3A08; } .d3 .lbl { color: #8B5010; }
+  .d4 { background: #E4F0FB; color: #0C3E72; } .d4 .lbl { color: #1A5494; }
+  .d5 { background: #E8F3DC; color: #254A09; } .d5 .lbl { color: #376012; }
+  .domain-note { font-size: 12px; color: var(--text-hint); margin-top: 8px; font-style: italic; }
+  .score-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  @media (max-width: 560px) { .score-row { grid-template-columns: repeat(4, 1fr); } }
+  .score-box { border-radius: var(--radius); padding: 10px 4px; text-align: center; }
+  .score-box .val { font-family: 'DM Serif Display', serif; font-size: 18px; }
+  .score-box .desc { font-size: 10px; line-height: 1.35; margin-top: 3px; }
+  .s3  { background: #DFF5ED; color: #0A5040; } .s3  .desc { color: #117060; }
+  .s2  { background: #E8F3DC; color: #254A09; } .s2  .desc { color: #376012; }
+  .s1  { background: #FEF0D8; color: #6B3A08; } .s1  .desc { color: #8B5010; }
+  .s0  { background: #F1EDE6; color: #4A4540; } .s0  .desc { color: #7A7268; }
+  .sm1 { background: #FEF0D8; color: #6B3A08; } .sm1 .desc { color: #8B5010; }
+  .sm2 { background: #FDEAE4; color: #6A2010; } .sm2 .desc { color: #9A3520; }
+  .sm3 { background: #FAE4E4; color: #501010; } .sm3 .desc { color: #9A2525; }
+  .highlight-box { background: var(--accent-light); border: 1px solid #C4D5EE; border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: #1A3560; line-height: 1.55; margin-top: 10px; }
+  .highlight-box strong { font-weight: 500; }
+  .session-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab { padding: 7px 16px; border-radius: 99px; border: 1px solid var(--border); font-size: 13px; cursor: pointer; background: var(--surface); color: var(--text-muted); transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .session-content { display: none; }
+  .session-content.active { display: block; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; }
+  .card-title { font-weight: 500; font-size: 15px; margin-bottom: 14px; color: var(--text); }
+  .step-list { list-style: none; counter-reset: step; }
+  .step-list li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .step-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .step-list li::before { content: counter(step); min-width: 24px; height: 24px; background: var(--surface2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--text); flex-shrink: 0; margin-top: 1px; }
+  .step-list li strong { color: var(--text); font-weight: 500; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 99px; margin-right: 3px; margin-bottom: 3px; font-weight: 500; }
+  .badge-p { background: #EAE8FD; color: #3A2F9E; }
+  .q-card { background: var(--surface2); border-radius: var(--radius); padding: 11px 14px; margin: 6px 0; font-size: 13px; color: var(--text-muted); line-height: 1.55; border-left: 3px solid var(--border); }
+  .q-card strong { color: var(--text); font-weight: 500; }
+  .q-card em { font-style: italic; color: var(--text-hint); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0 0; }
+  .cases-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  @media (max-width: 480px) { .cases-grid { grid-template-columns: repeat(3, 1fr); } }
+  .case-box { border-radius: var(--radius); padding: 12px 8px; text-align: center; border: 1px solid var(--border); background: var(--surface); cursor: pointer; transition: all 0.15s; user-select: none; }
+  .case-box.done { background: #DFF5ED; border-color: #A8DFC8; }
+  .case-box .c-name { font-size: 12px; font-weight: 500; color: var(--text); }
+  .case-box .c-check { font-size: 18px; margin-bottom: 4px; }
+  .tracker-area { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-top: var(--gap); }
+  .tracker-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tracker-input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 13px; background: var(--bg); color: var(--text); outline: none; }
+  .tracker-input:focus { border-color: var(--accent); }
+  .tracker-btn { padding: 8px 16px; background: var(--accent); color: #fff; border: none; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .tracker-btn:hover { opacity: 0.88; }
+  #weak-list { list-style: none; }
+  #weak-list li { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+  #weak-list li:last-child { border-bottom: none; }
+  #weak-list li button { background: none; border: none; cursor: pointer; color: var(--text-hint); font-size: 16px; padding: 0 4px; line-height: 1; }
+  #weak-list li button:hover { color: #9A2525; }
+  .empty-state { font-size: 13px; color: var(--text-hint); font-style: italic; padding: 8px 0; }
+  footer { margin-top: 3rem; text-align: center; font-size: 12px; color: var(--text-hint); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <p class="eyebrow">CRPO Registration Exam</p>
+    <h1>Study Framework</h1>
+    <p class="header-sub">Competency-based exam preparation — entry-to-practice level</p>
+    <hr class="header-divider">
+  </header>
+
+  <p class="section-label">The 5 competency domains</p>
+  <div class="domain-grid">
+    <div class="domain d1"><div class="num">1</div><div class="lbl">Foundations</div></div>
+    <div class="domain d2"><div class="num">2</div><div class="lbl">Collegial &amp; Interprofessional</div></div>
+    <div class="domain d3"><div class="num">3</div><div class="lbl">Professional Responsibilities</div></div>
+    <div class="domain d4"><div class="num">4</div><div class="lbl">Therapeutic Process</div></div>
+    <div class="domain d5"><div class="num">5</div><div class="lbl">Literature &amp; Research</div></div>
+  </div>
+  <p class="domain-note">Domain 4 is the most heavily tested. Competencies are used interdependently — never in isolation.</p>
+
+  <hr class="divider">
+
+  <p class="section-label">The scoring lens — apply to every option</p>
+  <div class="score-row">
+    <div class="score-box s3"><div class="val">+3</div><div class="desc">Central to client care</div></div>
+    <div class="score-box s2"><div class="val">+2</div><div class="desc">Strongly facilitative</div></div>
+    <div class="score-box s1"><div class="val">+1</div><div class="desc">Mildly helpful</div></div>
+    <div class="score-box s0"><div class="val">0</div><div class="desc">Neutral, no harm</div></div>
+    <div class="score-box sm1"><div class="val">-1</div><div class="desc">Mildly detrimental</div></div>
+    <div class="score-box sm2"><div class="val">-2</div><div class="desc">Seriously harmful</div></div>
+    <div class="score-box sm3"><div class="val">-3</div><div class="desc">Gravely damaging</div></div>
+  </div>
+  <div class="highlight-box">
+    Before selecting any option, ask: <strong>Does omitting this cause serious damage? Does selecting this cause harm?</strong> A missing +3 costs you just as much as choosing a -3. In <em>Select As Many</em> sections, don't be conservative — thoroughness is the skill being tested.
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-label">Study session structure</p>
+  <div class="session-tabs">
+    <button class="tab active" onclick="showTab('warmup', this)">Warm-up · 15 min</button>
+    <button class="tab" onclick="showTab('core', this)">Core practice · 45 min</button>
+    <button class="tab" onclick="showTab('debrief', this)">Debrief · 30 min</button>
+    <button class="tab" onclick="showTab('close', this)">Close · 10 min</button>
+  </div>
+
+  <div id="tab-warmup" class="session-content active card">
+    <p class="card-title">Warm-up — orient your clinical brain</p>
+    <ol class="step-list">
+      <li>Pick <strong>one competency sub-code</strong> from your weak-areas list and read its full description in the profile.</li>
+      <li>Say out loud: <strong>what does this look like in a session?</strong> Give a concrete example from your own practice.</li>
+      <li>Ask: what score (+3 to -3) would omitting this competency earn — and why?</li>
+    </ol>
+  </div>
+  <div id="tab-core" class="session-content card">
+    <p class="card-title">Core practice — work a case study</p>
+    <ol class="step-list">
+      <li>Open one case from the workbook: <span class="badge badge-p">Heather</span><span class="badge badge-p">Madeleine</span><span class="badge badge-p">Tariq</span><span class="badge badge-p">Carl</span><span class="badge badge-p">Mason &amp; Grace</span>. Read the full scenario without skipping ahead.</li>
+      <li><strong>Before looking at anything</strong> — fill in your response chart: Q1 Actions, Q2 Contexts, Q3 Trust, Q4 Information.</li>
+      <li>For each response, note: which competency domain does this draw on? Would omitting it score -3, -2, or just 0?</li>
+      <li>Compare to the Key at the back. For any competency you missed, add it to your weak-areas list below.</li>
+      <li>Apply the two decision types: if this were <em>Select As Many</em>, would you have been too conservative? If <em>Choose Only One</em>, could you rank the top option clearly?</li>
+    </ol>
+  </div>
+  <div id="tab-debrief" class="session-content card">
+    <p class="card-title">Debrief — extract the principle</p>
+    <ol class="step-list">
+      <li>For every answer you missed, write the underlying <strong>principle</strong> in one sentence — not "I forgot 4.4a," but "when a client shows physical deterioration, risk assessment is always the +3 move first."</li>
+      <li>Link that principle to the Code of Ethics: Autonomy, Excellence, Integrity, Justice, or Responsible Citizenship?</li>
+      <li>Link it to a Standards of Practice section (e.g. S3 Client-Therapist Relationship, S5 Record-Keeping).</li>
+      <li>Ask: <strong>in what other clinical context could this principle apply?</strong> Generalizing is how judgment becomes instinctive.</li>
+    </ol>
+  </div>
+  <div id="tab-close" class="session-content card">
+    <p class="card-title">Close — consolidate and plan ahead</p>
+    <ol class="step-list">
+      <li>Update your weak-areas list with any new competency gaps found today.</li>
+      <li>Write one sentence summarizing today's main clinical judgment insight.</li>
+      <li>Choose tomorrow's case or simulation section in advance so you start with direction.</li>
+    </ol>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-label">The three anchor questions — run these in every section</p>
+  <div class="q-card"><strong>1. What is at stake for the client right now?</strong> Safety, therapeutic alliance, autonomy, access to care.</div>
+  <div class="q-card"><strong>2. What does an entry-level RP do here — not an expert?</strong> Recognize limits, refer, consult, document.</div>
+  <div class="q-card"><strong>3. Is inaction also a choice?</strong> Competency 4.5q: <em>recognize the significance of both action and inaction.</em></div>
+
+  <hr class="divider">
+
+  <p class="section-label">Workbook case tracker</p>
+  <div class="cases-grid">
+    <div class="case-box" id="case-heather" onclick="toggleCase('heather')"><div class="c-check" id="check-heather">○</div><div class="c-name">Heather</div></div>
+    <div class="case-box" id="case-madeleine" onclick="toggleCase('madeleine')"><div class="c-check" id="check-madeleine">○</div><div class="c-name">Madeleine</div></div>
+    <div class="case-box" id="case-tariq" onclick="toggleCase('tariq')"><div class="c-check" id="check-tariq">○</div><div class="c-name">Tariq</div></div>
+    <div class="case-box" id="case-carl" onclick="toggleCase('carl')"><div class="c-check" id="check-carl">○</div><div class="c-name">Carl</div></div>
+    <div class="case-box" id="case-mason" onclick="toggleCase('mason')"><div class="c-check" id="check-mason">○</div><div class="c-name">Mason &amp; Grace</div></div>
+  </div>
+  <p class="domain-note" style="margin-top:8px;">Click a case to mark it complete. (Progress resets if the page is refreshed.)</p>
+
+  <hr class="divider">
+
+  <p class="section-label">Weak areas tracker</p>
+  <div class="tracker-area">
+    <div class="tracker-row">
+      <input class="tracker-input" id="weak-input" type="text" placeholder="e.g. 4.4a — risk assessment triggers" />
+      <button class="tracker-btn" onclick="addWeak()">Add</button>
+    </div>
+    <ul id="weak-list">
+      <li class="empty-state" id="empty-msg">No weak areas logged yet — add them after each debrief.</li>
+    </ul>
+  </div>
+
+  <footer>CRPO Registration Exam Study Framework &mdash; for personal use only</footer>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.session-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // In-memory state
+  var caseState = {};
+  var weakItems = [
+    "4.1h — informed consent as a clinical act",
+    "4.6b — interprofessional referral and collaboration",
+    "4.5o — employing a variety of helping strategies including external resources",
+    "3.5c — consultation and confidentiality",
+    "1.3c — integrate knowledge of psychopathology"
+  ];
+
+  function toggleCase(name) {
+    var box = document.getElementById('case-' + name);
+    var check = document.getElementById('check-' + name);
+    if (caseState[name]) {
+      caseState[name] = false;
+      box.classList.remove('done');
+      check.textContent = '○';
+    } else {
+      caseState[name] = true;
+      box.classList.add('done');
+      check.textContent = '✓';
+    }
+  }
+
+  function renderWeak() {
+    var list = document.getElementById('weak-list');
+    var emptyMsg = document.getElementById('empty-msg');
+    // Remove non-empty items
+    Array.from(list.querySelectorAll('li:not(.empty-state)')).forEach(function(li) { li.remove(); });
+    if (weakItems.length === 0) {
+      emptyMsg.style.display = '';
+    } else {
+      emptyMsg.style.display = 'none';
+      weakItems.forEach(function(item, i) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span>' + item + '</span><button onclick="removeWeak(' + i + ')" title="Remove">×</button>';
+        list.appendChild(li);
+      });
+    }
+  }
+
+  function addWeak() {
+    var input = document.getElementById('weak-input');
+    var val = input.value.trim();
+    if (!val) return;
+    weakItems.push(val);
+    renderWeak();
+    input.value = '';
+  }
+
+  function removeWeak(i) {
+    weakItems.splice(i, 1);
+    renderWeak();
+  }
+
+  document.getElementById('weak-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addWeak();
+  });
+
+  renderWeak();
+</script>
+</body>
+</html>
